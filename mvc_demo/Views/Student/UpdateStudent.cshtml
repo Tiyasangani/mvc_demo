@@ -1,0 +1,33 @@
+﻿@model mvc_demo.Models.Student
+
+<h2>Update Student</h2>
+
+@if (ViewBag.Message != null)
+{
+<p style="color:green">@ViewBag.Message</p>
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(m => m.StudentId)
+
+<p>
+    Name <br />
+    @Html.TextBoxFor(m => m.Name)
+    @Html.ValidationMessageFor(m => m.Name)
+</p>
+
+<p>
+    Age <br />
+    @Html.TextBoxFor(m => m.Age)
+    @Html.ValidationMessageFor(m => m.Age)
+</p>
+
+<p>
+    City <br />
+    @Html.TextBoxFor(m => m.City)
+    @Html.ValidationMessageFor(m => m.City)
+</p>
+
+<input type="submit" value="Update" />
+}
